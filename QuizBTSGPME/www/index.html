@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Revision BTS GPME</title>
+    <meta name="theme-color" content="#116a5b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="BTS GPME Quiz">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Tableau de bord">
+        <div>
+          <p class="eyebrow">BTS GPME</p>
+          <h1>Quiz de revision</h1>
+        </div>
+        <div class="session-pill" id="sessionPill">Choisis une matiere</div>
+      </section>
+
+      <section class="home-view" id="homeView">
+        <div class="intro">
+          <h2>Selectionne ton entrainement</h2>
+          <p>
+            Choisis la matiere, le niveau et le nombre de questions. L'interface peut aussi etre lancee
+            sur le reseau local pour reviser a plusieurs depuis d'autres appareils.
+          </p>
+        </div>
+
+        <div class="quiz-grid" id="quizGrid"></div>
+      </section>
+
+      <section class="quiz-view hidden" id="quizView" aria-live="polite">
+        <div class="quiz-header">
+          <button class="icon-button" id="backButton" type="button" aria-label="Retour a l'accueil" title="Retour">
+            <span aria-hidden="true">←</span>
+          </button>
+          <div class="quiz-heading">
+            <p class="eyebrow" id="quizCategory">Question</p>
+            <h2 id="quizTitle">Titre du quiz</h2>
+          </div>
+          <div class="score-box">
+            <span id="liveScore">0</span>
+            <small>points</small>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progressText">Question 1 / 1</span>
+            <span id="difficultyText">Niveau</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+
+        <article class="question-panel">
+          <div class="question-topline">
+            <span class="tag" id="questionTheme">Theme</span>
+            <span class="tag muted" id="questionType">QCM</span>
+          </div>
+          <h3 id="questionText">Question</h3>
+          <div class="answers" id="answersList"></div>
+          <div class="feedback hidden" id="feedbackBox">
+            <strong id="feedbackTitle">Correction</strong>
+            <p id="feedbackText"></p>
+            <p class="method-note" id="methodNote"></p>
+          </div>
+        </article>
+
+        <div class="quiz-actions">
+          <button class="secondary-button" id="skipButton" type="button">Passer</button>
+          <button class="primary-button" id="nextButton" type="button" disabled>Valider</button>
+        </div>
+      </section>
+
+      <section class="result-view hidden" id="resultView">
+        <div class="result-summary">
+          <p class="eyebrow" id="resultLabel">Resultat</p>
+          <h2 id="resultTitle">Score</h2>
+          <p id="resultAdvice"></p>
+          <div class="result-stats" id="resultStats"></div>
+        </div>
+
+        <div class="result-actions">
+          <button class="primary-button" id="retryWrongButton" type="button">Réviser mes erreurs</button>
+          <button class="secondary-button" id="restartButton" type="button">Recommencer</button>
+          <button class="secondary-button" id="homeButton" type="button">Accueil</button>
+        </div>
+
+        <div class="review-list" id="reviewList"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator && location.protocol !== "file:") {
+        navigator.serviceWorker.register("service-worker.js");
+      }
+    </script>
+  </body>
+</html>
